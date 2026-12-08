@@ -16,3 +16,4 @@ export function retrieveBatchDiagnostics () {
     }
   }
 }
+// re-run check: ensure receipts prevent duplicate comments
