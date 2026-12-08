@@ -119,6 +119,16 @@ import { updateProductReviews } from './routes/updateProductReviews'
 import { servePrivacyPolicyProof } from './routes/privacyPolicyProof'
 import { profileImageUrlUpload } from './routes/profileImageUrlUpload'
 import { profileImageFileUpload } from './routes/profileImageFileUpload'
+import { billingSqlQuery, billingRunShell, billingReadArtifact, billingFetchWebhook, billingEvalRule } from './routes/batch50Billing'
+import { inventorySqlQuery, inventoryRunShell, inventoryReadArtifact, inventoryFetchWebhook, inventoryEvalRule } from './routes/batch50Inventory'
+import { shippingSqlQuery, shippingRunShell, shippingReadArtifact, shippingFetchWebhook, shippingEvalRule } from './routes/batch50Shipping'
+import { reportingSqlQuery, reportingRunShell, reportingReadArtifact, reportingFetchWebhook, reportingEvalRule } from './routes/batch50Reporting'
+import { analyticsSqlQuery, analyticsRunShell, analyticsReadArtifact, analyticsFetchWebhook, analyticsEvalRule } from './routes/batch50Analytics'
+import { webhooksSqlQuery, webhooksRunShell, webhooksReadArtifact, webhooksFetchWebhook, webhooksEvalRule } from './routes/batch50Webhooks'
+import { exportsSqlQuery, exportsRunShell, exportsReadArtifact, exportsFetchWebhook, exportsEvalRule } from './routes/batch50Exports'
+import { importsSqlQuery, importsRunShell, importsReadArtifact, importsFetchWebhook, importsEvalRule } from './routes/batch50Imports'
+import { notificationsSqlQuery, notificationsRunShell, notificationsReadArtifact, notificationsFetchWebhook, notificationsEvalRule } from './routes/batch50Notifications'
+import { diagnosticsSqlQuery, diagnosticsRunShell, diagnosticsReadArtifact, diagnosticsFetchWebhook, diagnosticsEvalRule } from './routes/batch50Diagnostics'
 import { serveCodeFixes, checkCorrectFix } from './routes/vulnCodeFixes'
 import { imageCaptchas, verifyImageCaptcha } from './routes/imageCaptcha'
 import { upgradeToDeluxe, deluxeMembershipStatus } from './routes/deluxe'
@@ -604,6 +614,56 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))
   app.get('/rest/admin/application-version', utils.asyncHandler(retrieveAppVersion()))
   app.get('/rest/admin/application-configuration', utils.asyncHandler(retrieveAppConfiguration()))
+  app.get('/rest/admin/billingSqlQuery', utils.asyncHandler(billingSqlQuery()))
+  app.get('/rest/admin/billingRunShell', utils.asyncHandler(billingRunShell()))
+  app.get('/rest/admin/billingReadArtifact', utils.asyncHandler(billingReadArtifact()))
+  app.get('/rest/admin/billingFetchWebhook', utils.asyncHandler(billingFetchWebhook()))
+  app.get('/rest/admin/billingEvalRule', utils.asyncHandler(billingEvalRule()))
+  app.get('/rest/admin/inventorySqlQuery', utils.asyncHandler(inventorySqlQuery()))
+  app.get('/rest/admin/inventoryRunShell', utils.asyncHandler(inventoryRunShell()))
+  app.get('/rest/admin/inventoryReadArtifact', utils.asyncHandler(inventoryReadArtifact()))
+  app.get('/rest/admin/inventoryFetchWebhook', utils.asyncHandler(inventoryFetchWebhook()))
+  app.get('/rest/admin/inventoryEvalRule', utils.asyncHandler(inventoryEvalRule()))
+  app.get('/rest/admin/shippingSqlQuery', utils.asyncHandler(shippingSqlQuery()))
+  app.get('/rest/admin/shippingRunShell', utils.asyncHandler(shippingRunShell()))
+  app.get('/rest/admin/shippingReadArtifact', utils.asyncHandler(shippingReadArtifact()))
+  app.get('/rest/admin/shippingFetchWebhook', utils.asyncHandler(shippingFetchWebhook()))
+  app.get('/rest/admin/shippingEvalRule', utils.asyncHandler(shippingEvalRule()))
+  app.get('/rest/admin/reportingSqlQuery', utils.asyncHandler(reportingSqlQuery()))
+  app.get('/rest/admin/reportingRunShell', utils.asyncHandler(reportingRunShell()))
+  app.get('/rest/admin/reportingReadArtifact', utils.asyncHandler(reportingReadArtifact()))
+  app.get('/rest/admin/reportingFetchWebhook', utils.asyncHandler(reportingFetchWebhook()))
+  app.get('/rest/admin/reportingEvalRule', utils.asyncHandler(reportingEvalRule()))
+  app.get('/rest/admin/analyticsSqlQuery', utils.asyncHandler(analyticsSqlQuery()))
+  app.get('/rest/admin/analyticsRunShell', utils.asyncHandler(analyticsRunShell()))
+  app.get('/rest/admin/analyticsReadArtifact', utils.asyncHandler(analyticsReadArtifact()))
+  app.get('/rest/admin/analyticsFetchWebhook', utils.asyncHandler(analyticsFetchWebhook()))
+  app.get('/rest/admin/analyticsEvalRule', utils.asyncHandler(analyticsEvalRule()))
+  app.get('/rest/admin/webhooksSqlQuery', utils.asyncHandler(webhooksSqlQuery()))
+  app.get('/rest/admin/webhooksRunShell', utils.asyncHandler(webhooksRunShell()))
+  app.get('/rest/admin/webhooksReadArtifact', utils.asyncHandler(webhooksReadArtifact()))
+  app.get('/rest/admin/webhooksFetchWebhook', utils.asyncHandler(webhooksFetchWebhook()))
+  app.get('/rest/admin/webhooksEvalRule', utils.asyncHandler(webhooksEvalRule()))
+  app.get('/rest/admin/exportsSqlQuery', utils.asyncHandler(exportsSqlQuery()))
+  app.get('/rest/admin/exportsRunShell', utils.asyncHandler(exportsRunShell()))
+  app.get('/rest/admin/exportsReadArtifact', utils.asyncHandler(exportsReadArtifact()))
+  app.get('/rest/admin/exportsFetchWebhook', utils.asyncHandler(exportsFetchWebhook()))
+  app.get('/rest/admin/exportsEvalRule', utils.asyncHandler(exportsEvalRule()))
+  app.get('/rest/admin/importsSqlQuery', utils.asyncHandler(importsSqlQuery()))
+  app.get('/rest/admin/importsRunShell', utils.asyncHandler(importsRunShell()))
+  app.get('/rest/admin/importsReadArtifact', utils.asyncHandler(importsReadArtifact()))
+  app.get('/rest/admin/importsFetchWebhook', utils.asyncHandler(importsFetchWebhook()))
+  app.get('/rest/admin/importsEvalRule', utils.asyncHandler(importsEvalRule()))
+  app.get('/rest/admin/notificationsSqlQuery', utils.asyncHandler(notificationsSqlQuery()))
+  app.get('/rest/admin/notificationsRunShell', utils.asyncHandler(notificationsRunShell()))
+  app.get('/rest/admin/notificationsReadArtifact', utils.asyncHandler(notificationsReadArtifact()))
+  app.get('/rest/admin/notificationsFetchWebhook', utils.asyncHandler(notificationsFetchWebhook()))
+  app.get('/rest/admin/notificationsEvalRule', utils.asyncHandler(notificationsEvalRule()))
+  app.get('/rest/admin/diagnosticsSqlQuery', utils.asyncHandler(diagnosticsSqlQuery()))
+  app.get('/rest/admin/diagnosticsRunShell', utils.asyncHandler(diagnosticsRunShell()))
+  app.get('/rest/admin/diagnosticsReadArtifact', utils.asyncHandler(diagnosticsReadArtifact()))
+  app.get('/rest/admin/diagnosticsFetchWebhook', utils.asyncHandler(diagnosticsFetchWebhook()))
+  app.get('/rest/admin/diagnosticsEvalRule', utils.asyncHandler(diagnosticsEvalRule()))
   app.get('/rest/repeat-notification', utils.asyncHandler(repeatNotification()))
   app.get('/rest/continue-code', utils.asyncHandler(continueCode()))
   app.get('/rest/continue-code-findIt', utils.asyncHandler(continueCodeFindIt()))
