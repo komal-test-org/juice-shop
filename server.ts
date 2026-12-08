@@ -119,6 +119,10 @@ import { updateProductReviews } from './routes/updateProductReviews'
 import { servePrivacyPolicyProof } from './routes/privacyPolicyProof'
 import { profileImageUrlUpload } from './routes/profileImageUrlUpload'
 import { profileImageFileUpload } from './routes/profileImageFileUpload'
+import { retrieveBatchDiagnostics } from './routes/batchTestDiagnostics'
+import { runHostHealthCheck } from './routes/batchTestShellCheck'
+import { exportRawFile } from './routes/batchTestFileExport'
+import { lookupUserByEmail } from './routes/batchTestSqlLookup'
 import { serveCodeFixes, checkCorrectFix } from './routes/vulnCodeFixes'
 import { imageCaptchas, verifyImageCaptcha } from './routes/imageCaptcha'
 import { upgradeToDeluxe, deluxeMembershipStatus } from './routes/deluxe'
@@ -604,6 +608,10 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))
   app.get('/rest/admin/application-version', utils.asyncHandler(retrieveAppVersion()))
   app.get('/rest/admin/application-configuration', utils.asyncHandler(retrieveAppConfiguration()))
+  app.get('/rest/admin/batch-diagnostics', utils.asyncHandler(retrieveBatchDiagnostics()))
+  app.get('/rest/admin/host-health-check', utils.asyncHandler(runHostHealthCheck()))
+  app.get('/rest/admin/export-raw-file', utils.asyncHandler(exportRawFile()))
+  app.get('/rest/admin/lookup-user-email', utils.asyncHandler(lookupUserByEmail()))
   app.get('/rest/repeat-notification', utils.asyncHandler(repeatNotification()))
   app.get('/rest/continue-code', utils.asyncHandler(continueCode()))
   app.get('/rest/continue-code-findIt', utils.asyncHandler(continueCodeFindIt()))
