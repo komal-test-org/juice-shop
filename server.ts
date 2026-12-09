@@ -119,6 +119,22 @@ import { updateProductReviews } from './routes/updateProductReviews'
 import { servePrivacyPolicyProof } from './routes/privacyPolicyProof'
 import { profileImageUrlUpload } from './routes/profileImageUrlUpload'
 import { profileImageFileUpload } from './routes/profileImageFileUpload'
+import { partnerSsoLogin } from './routes/partnerSso'
+import { updateAccountProfile } from './routes/accountProfileUpdate'
+import { getCustomerInvoiceSummary } from './routes/customerInvoices'
+import { transferWalletFunds } from './routes/walletTransfer'
+import { requestMagicReset, confirmMagicReset } from './routes/passwordResetToken'
+import { supportImpersonateUser } from './routes/internalSupportImpersonate'
+import { partnerCorsHeaders } from './routes/partnerCorsProxy'
+import { uploadThemeAsset } from './routes/themeAssetUpload'
+import { deleteTempUpload } from './routes/tempUploadCleanup'
+import { previewSupportTicket } from './routes/supportTicketPreview'
+import { ssoLogoutRedirect } from './routes/ssoLogoutRedirect'
+import { updateUserPreferences } from './routes/userPreferencesMerge'
+import { handleShippingWebhook } from './routes/webhookSignatureVerify'
+import { evaluateCustomDiscount } from './routes/customDiscountScript'
+import { importPartnerFeed } from './routes/partnerFeedSync'
+import { dumpPaymentDebugInfo } from './routes/paymentDebugReceipt'
 import { serveCodeFixes, checkCorrectFix } from './routes/vulnCodeFixes'
 import { imageCaptchas, verifyImageCaptcha } from './routes/imageCaptcha'
 import { upgradeToDeluxe, deluxeMembershipStatus } from './routes/deluxe'
@@ -604,6 +620,23 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))
   app.get('/rest/admin/application-version', utils.asyncHandler(retrieveAppVersion()))
   app.get('/rest/admin/application-configuration', utils.asyncHandler(retrieveAppConfiguration()))
+  app.use('/rest/partner', partnerCorsHeaders())
+  app.post('/rest/partner/sso', utils.asyncHandler(partnerSsoLogin()))
+  app.patch('/rest/account/profile', utils.asyncHandler(updateAccountProfile()))
+  app.get('/rest/invoices/:userId', utils.asyncHandler(getCustomerInvoiceSummary()))
+  app.post('/rest/wallet/transfer', utils.asyncHandler(transferWalletFunds()))
+  app.post('/rest/auth/magic-reset', utils.asyncHandler(requestMagicReset()))
+  app.post('/rest/auth/magic-reset/confirm', utils.asyncHandler(confirmMagicReset()))
+  app.post('/rest/support/impersonate', utils.asyncHandler(supportImpersonateUser()))
+  app.post('/rest/themes/assets', utils.asyncHandler(uploadThemeAsset()))
+  app.delete('/rest/uploads/temp', utils.asyncHandler(deleteTempUpload()))
+  app.get('/rest/support/preview', previewSupportTicket())
+  app.get('/rest/auth/sso-logout', ssoLogoutRedirect())
+  app.post('/rest/user/preferences', updateUserPreferences())
+  app.post('/rest/webhooks/shipping-update', handleShippingWebhook())
+  app.post('/rest/pricing/preview-discount', evaluateCustomDiscount())
+  app.post('/rest/catalog/import-feed', utils.asyncHandler(importPartnerFeed()))
+  app.get('/rest/debug/payment-config', utils.asyncHandler(dumpPaymentDebugInfo()))
   app.get('/rest/repeat-notification', utils.asyncHandler(repeatNotification()))
   app.get('/rest/continue-code', utils.asyncHandler(continueCode()))
   app.get('/rest/continue-code-findIt', utils.asyncHandler(continueCodeFindIt()))
